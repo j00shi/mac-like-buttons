@@ -1,0 +1,122 @@
+/* Mac-like titlebar buttons for Zen Browser (Sine mod) */
+
+.titlebar-buttonbox {
+	align-items: center !important;
+	gap: 10px !important;
+	margin-inline-start: 18px !important;
+	margin-inline-end: 14px !important;
+	position: relative !important;
+}
+
+/* Preload hover/active/inactive variants to reduce first-paint flicker */
+.titlebar-buttonbox::after {
+	content: "";
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+	pointer-events: none;
+	background-image:
+		url("titlebuttons/close-hover.svg"),
+		url("titlebuttons/close-active.svg"),
+		url("titlebuttons/minimize-hover.svg"),
+		url("titlebuttons/minimize-active.svg"),
+		url("titlebuttons/maximize-hover.svg"),
+		url("titlebuttons/maximize-active.svg"),
+		url("titlebuttons/restore-hover.svg"),
+		url("titlebuttons/restore-active.svg"),
+		url("titlebuttons/backdrop.svg"),
+		url("titlebuttons/backdrop-close.svg"),
+		url("titlebuttons/backdrop-minimize.svg"),
+		url("titlebuttons/backdrop-maximize.svg"),
+		url("titlebuttons/backdrop-restore.svg");
+}
+
+.titlebar-button {
+	appearance: none !important;
+	-moz-default-appearance: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	width: 16px !important;
+	height: 16px !important;
+	min-width: 16px !important;
+	min-height: 16px !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+	background-size: 16px 16px !important;
+	list-style-image: none !important;
+	-moz-context-properties: none !important;
+	border: none !important;
+	box-shadow: none !important;
+	outline: none !important;
+}
+
+.titlebar-button > .toolbarbutton-icon,
+.titlebar-button > .button-icon,
+.titlebar-button .toolbarbutton-text {
+	display: none !important;
+	visibility: collapse !important;
+}
+
+/* Default (active window): colored dots without glyphs */
+.titlebar-close {
+	background-image: url("titlebuttons/close.svg") !important;
+}
+.titlebar-min {
+	background-image: url("titlebuttons/minimize.svg") !important;
+}
+.titlebar-max {
+	background-image: url("titlebuttons/maximize.svg") !important;
+}
+.titlebar-restore {
+	background-image: url("titlebuttons/restore.svg") !important;
+}
+
+/* Hovered button only (active window): show glyph only on the hovered button */
+.titlebar-buttonbox .titlebar-close:hover {
+	background-image: url("titlebuttons/close-hover.svg") !important;
+}
+.titlebar-buttonbox .titlebar-min:hover {
+	background-image: url("titlebuttons/minimize-hover.svg") !important;
+}
+.titlebar-buttonbox .titlebar-max:hover {
+	background-image: url("titlebuttons/maximize-hover.svg") !important;
+}
+.titlebar-buttonbox .titlebar-restore:hover {
+	background-image: url("titlebuttons/restore-hover.svg") !important;
+}
+
+/* Pressed state (active window) */
+.titlebar-buttonbox .titlebar-close:hover:active {
+	background-image: url("titlebuttons/close-active.svg") !important;
+}
+.titlebar-buttonbox .titlebar-min:hover:active {
+	background-image: url("titlebuttons/minimize-active.svg") !important;
+}
+.titlebar-buttonbox .titlebar-max:hover:active {
+	background-image: url("titlebuttons/maximize-active.svg") !important;
+}
+.titlebar-buttonbox .titlebar-restore:hover:active {
+	background-image: url("titlebuttons/restore-active.svg") !important;
+}
+
+/* Inactive window: always gray. No glyph at rest; gray glyph only on the actually hovered button. */
+:root:-moz-window-inactive .titlebar-buttonbox .titlebar-button {
+	background-image: url("titlebuttons/backdrop.svg") !important;
+}
+:root:-moz-window-inactive .titlebar-buttonbox .titlebar-close:hover,
+:root:-moz-window-inactive .titlebar-buttonbox .titlebar-close:hover:active {
+	background-image: url("titlebuttons/backdrop-close.svg") !important;
+}
+:root:-moz-window-inactive .titlebar-buttonbox .titlebar-min:hover,
+:root:-moz-window-inactive .titlebar-buttonbox .titlebar-min:hover:active {
+	background-image: url("titlebuttons/backdrop-minimize.svg") !important;
+}
+:root:-moz-window-inactive .titlebar-buttonbox .titlebar-max:hover,
+:root:-moz-window-inactive .titlebar-buttonbox .titlebar-max:hover:active {
+	background-image: url("titlebuttons/backdrop-maximize.svg") !important;
+}
+:root:-moz-window-inactive .titlebar-buttonbox .titlebar-restore:hover,
+:root:-moz-window-inactive .titlebar-buttonbox .titlebar-restore:hover:active {
+	background-image: url("titlebuttons/backdrop-restore.svg") !important;
+}
